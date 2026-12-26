@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>China Sourcing — Поиск заводов и производителей в Китае под ТЗ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f9f9f8;
+      --text: #111111;
+      --muted: #666666;
+      --border: #e5e5e5;
+      --accent: #111111;
+      --accent-hover: #2c2c2c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      max-width: 820px;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .meta-item span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-surface {
+      background: var(--surface);
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+      max-width: 640px;
+    }
+
+    .section-header h2 {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* Grid cards */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--bg);
+      padding: 28px 24px;
+    }
+
+    .card-num {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Tabs & Table */
+    .tabs {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+      background: var(--bg);
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status {
+      font-weight: 500;
+    }
+
+    .status-ok {
+      color: #111111;
+    }
+
+    .status-warn {
+      color: #666666;
+    }
+
+    /* Process */
+    .process-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .process-row {
+      display: grid;
+      grid-template-columns: 80px 260px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .process-step {
+      font-size: 14px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .process-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .process-desc {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .contact-item-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-item-info a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .copy-btn {
+      font-size: 12px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    /* Form */
+    .form-box {
+      border: 1px solid var(--border);
+      padding: 32px;
+      background: var(--surface);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--text);
+    }
+
+    .form-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .process-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-4,
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 64px 0 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">China Sourcing</a>
+      <nav class="nav-links">
+        <a href="#niches">Направления</a>
+        <a href="#report">Пример отчёта</a>
+        <a href="#process">Процесс</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary">Отправить ТЗ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">B2B Сорсинг в Китае</div>
+        <h1>Поиск прямых заводов и производителей под ваше ТЗ</h1>
+        <p>
+          Отсеиваем торговые прокладки и перекупов на Alibaba. Проводим переговоры на китайском, проверяем документы фабрики и сводим реальные цены в прозрачный отчёт. При необходимости подключаем партнёрскую логистику под ключ.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Обсудить задачу</a>
+          <a href="#report" class="btn btn-secondary">Посмотреть пример таблицы</a>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-item">
+            <strong>От 5 000 ₽</strong>
+            <span>Фиксированная стоимость подбора и отчёта</span>
+          </div>
+          <div class="meta-item">
+            <strong>3–5 фабрик</strong>
+            <span>Прямые производители в финальной выборке</span>
+          </div>
+          <div class="meta-item">
+            <strong>Под ключ</strong>
+            <span>Партнёрская логистика и таможенное оформление</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Niches -->
+    <section id="niches">
+      <div class="container">
+        <div class="section-header">
+          <h2>С чем работаем</h2>
+          <p>Фокусируемся на сложных B2B-позициях, где важны спецификация, заводская цена и проверка поставщика.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-num">01</div>
+            <h3>Электроника и платы</h3>
+            <p>Микросхемы, контроллеры, печатные платы, датчики, промышленные модули и комплектующие.</p>
+          </div>
+          <div class="card">
+            <div class="card-num">02</div>
+            <h3>Станки и оборудование</h3>
+            <p>ЧПУ, производственные линии, узлы и запчасти, подбор по чертежам и техническому заданию.</p>
+          </div>
+          <div class="card">
+            <div class="card-num">03</div>
+            <h3>Сырьё и крупный опт</h3>
+            <p>Пищевое и промышленное сырьё, упаковка, расходные материалы контейнерными партиями.</p>
+          </div>
+          <div class="card">
+            <div class="card-num">04</div>
+            <h3>Контрактное производство</h3>
+            <p>OEM / ODM выпуск под вашим брендом, согласование образцов, сроков и условий оплаты.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section id="report" class="section-surface">
+      <div class="container">
+        <div class="section-header">
+          <h2>Пример сравнительного отчёта</h2>
+          <p>В таком виде вы получаете выгрузку после проверки поставщиков и переговоров — с ценами, MOQ, условиями оплаты и выводами.</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('electronics', this)">Электроника</button>
+          <button class="tab-btn" onclick="switchTab('raw', this)">Сырьё и опт</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="table-electronics">
+            <thead>
+              <tr>
+                <th>Поставщик</th>
+                <th>Тип</th>
+                <th>Цена (EXW)</th>
+                <th>MOQ</th>
+                <th>Условия оплаты</th>
+                <th>Статус проверки</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Shenzhen Precision Tech Co.</td>
+                <td>Завод</td>
+                <td>$14.80 / шт</td>
+                <td>200 шт</td>
+                <td>30% T/T / 70% перед отгрузкой</td>
+                <td class="status status-ok">Подтверждён (видео цеха)</td>
+              </tr>
+              <tr>
+                <td>Dongguan Control Systems</td>
+                <td>Завод</td>
+                <td>$15.40 / шт</td>
+                <td>100 шт</td>
+                <td>50% T/T / 50% после инспекции</td>
+                <td class="status status-ok">Подтверждён (лицензия)</td>
+              </tr>
+              <tr>
+                <td>Global Trade Electronics</td>
+                <td>Трейдер</td>
+                <td>$19.20 / шт</td>
+                <td>50 шт</td>
+                <td>100% предоплата</td>
+                <td class="status status-warn">Отсеян (перекуп, +29%)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table id="table-raw" style="display: none;">
+            <thead>
+              <tr>
+                <th>Поставщик</th>
+                <th>Тип</th>
+                <th>Цена (FOB)</th>
+                <th>MOQ</th>
+                <th>Срок отгрузки</th>
+                <th>Статус проверки</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Shandong Agri Exports Ltd.</td>
+                <td>Производитель</td>
+                <td>$2.45 / кг</td>
+                <td>20 т (1×40HQ)</td>
+                <td>14 дней</td>
+                <td class="status status-ok">Подтверждён (сертификаты)</td>
+              </tr>
+              <tr>
+                <td>Yunnan Food Processing</td>
+                <td>Производитель</td>
+                <td>$2.60 / кг</td>
+                <td>10 т</td>
+                <td>10 дней</td>
+                <td class="status status-ok">Подтверждён (протокол)</td>
+              </tr>
+              <tr>
+                <td>Asia Sourcing Hub</td>
+                <td>Посредник</td>
+                <td>$3.15 / кг</td>
+                <td>5 т</td>
+                <td>21 день</td>
+                <td class="status status-warn">Отсеян (нет склада)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+      <div class="container">
+        <div class="section-header">
+          <h2>Как строится работа</h2>
+          <p>Прозрачный процесс без скрытых комиссий. Оплачиваете только результат поиска и переговоров.</p>
+        </div>
+        <div class="process-list">
+          <div class="process-row">
+            <div class="process-step">01</div>
+            <div class="process-title">Получение ТЗ и бриф</div>
+            <div class="process-desc">Вы присылаете фото, ссылку, чертёж или спецификацию. Фиксируем целевую цену, объём и требования к качеству.</div>
+          </div>
+          <div class="process-row">
+            <div class="process-step">02</div>
+            <div class="process-title">Поиск и отсев перекупов</div>
+            <div class="process-desc">Подбираем пул из 15–20 поставщиков. Проверяем бизнес-лицензию, год основания, профиль выпуска и наличие реального производства.</div>
+          </div>
+          <div class="process-row">
+            <div class="process-step">03</div>
+            <div class="process-title">Переговоры и торг</div>
+            <div class="process-desc">Общаемся напрямую на китайском, запрашиваем коммерческие предложения (PI), уточняем сроки, упаковку и условия оплаты.</div>
+          </div>
+          <div class="process-row">
+            <div class="process-step">04</div>
+            <div class="process-title">Отчёт и логистика</div>
+            <div class="process-desc">Передаём готовую сравнительную таблицу с прямыми контактами. По запросу подключаем проверенную логистическую компанию для доставки в РФ.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-surface">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-header" style="margin-bottom: 16px;">
+            <h2>Связаться напрямую</h2>
+            <p>Отправьте ТЗ или вопрос в удобный мессенджер. Отвечаю по делу и без долгих презентаций.</p>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="contact-item-info">
+                <span>Telegram</span>
+                <a href="#" id="tg-link" target="_blank" rel="noopener">@sourcing_cn</a>
+              </div>
+              <button class="copy-btn" onclick="copyText('@sourcing_cn', this)">Копировать</button>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-info">
+                <span>WhatsApp</span>
+                <a href="#" id="wa-link" target="_blank" rel="noopener">+7 999 984-89-42</a>
+              </div>
+              <button class="copy-btn" onclick="copyText('+79999848942', this)">Копировать</button>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-info">
+                <span>Email</span>
+                <a href="mailto:mednessema@gmail.com">mednessema@gmail.com</a>
+              </div>
+              <button class="copy-btn" onclick="copyText('mednessema@gmail.com', this)">Копировать</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-box">
+          <form onsubmit="handleForm(event)">
+            <div class="form-group">
+              <label for="task">Что нужно найти?</label>
+              <input type="text" id="task" placeholder="Например: платы управления, станок ЧПУ, сырьё" required />
+            </div>
+            <div class="form-group">
+              <label for="volume">Ориентировочный объём / бюджет</label>
+              <input type="text" id="volume" placeholder="Например: 500 шт или 1 контейнер" required />
+            </div>
+            <div class="form-group">
+              <label for="details">Краткое ТЗ или ссылка</label>
+              <textarea id="details" rows="3" placeholder="Опишите требования, сроки или вставьте ссылку на аналог"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку в Telegram</button>
+            <div class="form-note">После нажатия откроется диалог в Telegram с готовым текстом вашей заявки.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 China Sourcing. Независимый B2B-сорсинг в Китае.</div>
+      <div>Telegram: @sourcing_cn · Email: mednessema@gmail.com</div>
+    </div>
+  </footer>
+
+  <script>
+    // Динамическая сборка ссылок на мессенджеры
+    document.getElementById('tg-link').href = 'https://' + 't.me/sourcing_cn';
+    document.getElementById('wa-link').href = 'https://' + 'wa.me/79999848942';
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('table-electronics').style.display = tab === 'electronics' ? 'table' : 'none';
+      document.getElementById('table-raw').style.display = tab === 'raw' ? 'table' : 'none';
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Скопировано';
+        setTimeout(() => btn.textContent = orig, 1500);
+      });
+    }
+
+    function handleForm(e) {
+      e.preventDefault();
+      const task = document.getElementById('task').value.trim();
+      const volume = document.getElementById('volume').value.trim();
+      const details = document.getElementById('details').value.trim();
+      const msg = encodeURIComponent(
+        `Здравствуйте! Нужен поиск поставщика в Китае.\n\nПозиция: ${task}\nОбъём: ${volume}\nДетали: ${details || 'уточним в чате'}`
+      );
+      window.open('https://' + 't.me/sourcing_cn?text=' + msg, '_blank');
+    }
+  </script>
+</body>
+</html>

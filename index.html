@@ -3,10 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>China Sourcing — Поиск заводов и производителей в Китае под ТЗ</title>
+  <title>China Sourcing — Поиск прямых заводов и производителей в Китае под ТЗ</title>
+  <meta name="description" content="Независимый B2B-сорсинг в Китае под ключ: поиск прямых фабрик, отсев перекупов, проверка лицензий, переговоры на китайском и сравнительный отчёт с ценами EXW/FOB." />
+  <meta name="keywords" content="поиск поставщика в Китае, поиск заводов в Китае, сорсинг Китай, проверка фабрики в Китае, B2B закупки из Китая, найти производителя в Китае под ТЗ" />
+  <link rel="canonical" href="https://cnsourcing.ru/" />
+
+  <!-- OpenGraph (красивое превью в Telegram и WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cnsourcing.ru/" />
+  <meta property="og:title" content="China Sourcing — Поиск прямых заводов в Китае под ваше ТЗ" />
+  <meta property="og:description" content="Отсеиваем торговые прокладки на Alibaba. Проверяем фабрики, ведём переговоры на китайском и передаём готовый отчёт с ценами. От 5 000 ₽." />
+  <meta property="og:locale" content="ru_RU" />
+
+  <!-- Микроразметка Schema.org для Яндекса и Google -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "China Sourcing",
+      "url": "https://cnsourcing.ru/",
+      "description": "Поиск прямых заводов и производителей в Китае под техническое задание, аудит поставщиков, переговоры и организация доставки.",
+      "email": "mednessema@gmail.com",
+      "telephone": "+79999848942",
+      "priceRange": "от 5000 RUB",
+      "areaServed": "RU"
+    }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --bg: #ffffff;
@@ -69,7 +96,7 @@
 
     .nav-links {
       display: flex;
-      gap: 28px;
+      gap: 24px;
       align-items: center;
     }
 
@@ -120,20 +147,21 @@
 
     /* Hero */
     .hero {
-      padding: 96px 0 80px;
+      padding: 92px 0 76px;
       border-bottom: 1px solid var(--border);
     }
 
     .hero-eyebrow {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       margin-bottom: 20px;
+      font-weight: 500;
     }
 
     .hero h1 {
-      font-size: clamp(36px, 5vw, 56px);
+      font-size: clamp(34px, 5vw, 54px);
       font-weight: 600;
       letter-spacing: -0.03em;
       line-height: 1.08;
@@ -144,7 +172,7 @@
     .hero p {
       font-size: 18px;
       color: var(--muted);
-      max-width: 640px;
+      max-width: 660px;
       margin-bottom: 36px;
       line-height: 1.6;
     }
@@ -156,7 +184,7 @@
     }
 
     .hero-meta {
-      margin-top: 56px;
+      margin-top: 52px;
       padding-top: 32px;
       border-top: 1px solid var(--border);
       display: grid;
@@ -188,8 +216,8 @@
     }
 
     .section-header {
-      margin-bottom: 48px;
-      max-width: 640px;
+      margin-bottom: 44px;
+      max-width: 660px;
     }
 
     .section-header h2 {
@@ -213,6 +241,14 @@
       border: 1px solid var(--border);
     }
 
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
     .card {
       background: var(--bg);
       padding: 28px 24px;
@@ -221,20 +257,58 @@
     .card-num {
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
     }
 
     .card h3 {
       font-size: 16px;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      line-height: 1.35;
     }
 
     .card p {
       font-size: 14px;
       color: var(--muted);
       line-height: 1.55;
+    }
+
+    /* Cases */
+    .case-tag {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .case-metrics {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .case-metric span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .case-metric strong {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
     }
 
     /* Tabs & Table */
@@ -308,6 +382,39 @@
       color: #666666;
     }
 
+    /* Deliverables list */
+    .deliverables {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 40px;
+      margin-top: 32px;
+      padding: 28px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .deliv-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+
+    .deliv-check {
+      font-weight: 600;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .deliv-item span {
+      color: var(--muted);
+    }
+
+    .deliv-item strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
     /* Process */
     .process-list {
       border-top: 1px solid var(--border);
@@ -338,6 +445,55 @@
       font-size: 15px;
       color: var(--muted);
       max-width: 600px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      border-top: 1px solid var(--border);
+      max-width: 820px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 22px 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      display: none;
+      padding-bottom: 22px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 720px;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
     }
 
     /* Contact */
@@ -396,7 +552,7 @@
     .form-box {
       border: 1px solid var(--border);
       padding: 32px;
-      background: var(--surface);
+      background: var(--bg);
     }
 
     .form-group {
@@ -418,7 +574,7 @@
       font-family: inherit;
       border: 1px solid var(--border);
       border-radius: 6px;
-      background: var(--bg);
+      background: var(--surface);
       color: var(--text);
       outline: none;
     }
@@ -426,6 +582,7 @@
     .form-group input:focus,
     .form-group textarea:focus {
       border-color: var(--text);
+      background: var(--bg);
     }
 
     .form-note {
@@ -450,8 +607,11 @@
     }
 
     @media (max-width: 900px) {
-      .grid-4 {
+      .grid-4, .grid-3 {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .deliverables {
+        grid-template-columns: 1fr;
       }
       .process-row {
         grid-template-columns: 1fr;
@@ -466,8 +626,7 @@
     }
 
     @media (max-width: 600px) {
-      .grid-4,
-      .hero-meta {
+      .grid-4, .grid-3, .hero-meta {
         grid-template-columns: 1fr;
       }
       .hero {
@@ -482,9 +641,10 @@
       <a href="#" class="logo">China Sourcing</a>
       <nav class="nav-links">
         <a href="#niches">Направления</a>
-        <a href="#report">Пример отчёта</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#report">Отчёт</a>
         <a href="#process">Процесс</a>
-        <a href="#contact">Контакты</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <a href="#contact" class="btn btn-primary">Отправить ТЗ</a>
     </div>
@@ -494,27 +654,27 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="hero-eyebrow">B2B Сорсинг в Китае</div>
+        <div class="hero-eyebrow">B2B Сорсинг · Китай и Азия</div>
         <h1>Поиск прямых заводов и производителей под ваше ТЗ</h1>
         <p>
           Отсеиваем торговые прокладки и перекупов на Alibaba. Проводим переговоры на китайском, проверяем документы фабрики и сводим реальные цены в прозрачный отчёт. При необходимости подключаем партнёрскую логистику под ключ.
         </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">Обсудить задачу</a>
-          <a href="#report" class="btn btn-secondary">Посмотреть пример таблицы</a>
+          <a href="#report" class="btn btn-secondary">Пример отчёта</a>
         </div>
         <div class="hero-meta">
           <div class="meta-item">
             <strong>От 5 000 ₽</strong>
-            <span>Фиксированная стоимость подбора и отчёта</span>
+            <span>Фиксированный поиск и отчёт без скрытых комиссий</span>
           </div>
           <div class="meta-item">
             <strong>3–5 фабрик</strong>
-            <span>Прямые производители в финальной выборке</span>
+            <span>Проверенные производители в финальной выборке</span>
           </div>
           <div class="meta-item">
             <strong>Под ключ</strong>
-            <span>Партнёрская логистика и таможенное оформление</span>
+            <span>Партнёрская логистика и расчёт доставки в РФ</span>
           </div>
         </div>
       </div>
@@ -525,7 +685,7 @@
       <div class="container">
         <div class="section-header">
           <h2>С чем работаем</h2>
-          <p>Фокусируемся на сложных B2B-позициях, где важны спецификация, заводская цена и проверка поставщика.</p>
+          <p>Фокусируемся на B2B-позициях, где важны техническая спецификация, заводская цена и реальная проверка контрагента.</p>
         </div>
         <div class="grid-4">
           <div class="card">
@@ -552,8 +712,65 @@
       </div>
     </section>
 
+    <!-- Cases -->
+    <section id="cases" class="section-surface">
+      <div class="container">
+        <div class="section-header">
+          <h2>Примеры выполненных подборов</h2>
+          <p>Реальные сценарии работы: как отсеиваются посредники и за счёт чего снижается закупочная цена.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="case-tag">Сырьё и опт</span>
+            <h3>Поставщик пищевого сырья (регулярно 60 т / мес)</h3>
+            <p>Перебрали производителей и экспортёров в Китае и ЮВА. Отсеяли трейдеров без собственных складов, запросили спецификации, сертификаты и расчёт объёма/веса партии с логистом.</p>
+            <div class="case-metrics">
+              <div class="case-metric">
+                <span>Отсеяно</span>
+                <strong>9 трейдеров</strong>
+              </div>
+              <div class="case-metric">
+                <span>Разница в цене</span>
+                <strong>−22% от рынка</strong>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <span class="case-tag">Электроника</span>
+            <h3>Промышленные платы управления под спецификацию</h3>
+            <p>Клиенту приходили счета от «торговых домов» с наценкой до 30%. Вышли напрямую на два завода в Шэньчжэне и Дунгуане, запросили видео цеха, PI и условия оплаты 30/70.</p>
+            <div class="case-metrics">
+              <div class="case-metric">
+                <span>Отсеяно</span>
+                <strong>7 перекупов</strong>
+              </div>
+              <div class="case-metric">
+                <span>Экономия</span>
+                <strong>$4.40 / шт</strong>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <span class="case-tag">Оборудование</span>
+            <h3>Подбор производственной линии по ТЗ заказчика</h3>
+            <p>Проверили бизнес-лицензии и дату основания фабрик, согласовали комплектацию, сроки производства и упаковку для международной перевозки в РФ без переплаты за бренд.</p>
+            <div class="case-metrics">
+              <div class="case-metric">
+                <span>В финале</span>
+                <strong>3 завода</strong>
+              </div>
+              <div class="case-metric">
+                <span>Срок поиска</span>
+                <strong>4 дня</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Comparison Table -->
-    <section id="report" class="section-surface">
+    <section id="report">
       <div class="container">
         <div class="section-header">
           <h2>Пример сравнительного отчёта</h2>
@@ -644,15 +861,34 @@
             </tbody>
           </table>
         </div>
+
+        <div class="deliverables">
+          <div class="deliv-item">
+            <div class="deliv-check">—</div>
+            <div><strong>Сравнительная таблица:</strong> <span>цены EXW / FOB, MOQ, сроки производства и условия оплаты в одном файле.</span></div>
+          </div>
+          <div class="deliv-item">
+            <div class="deliv-check">—</div>
+            <div><strong>Проверка контрагента:</strong> <span>отделяем реальный завод от торговой прокладки по лицензии и переписке.</span></div>
+          </div>
+          <div class="deliv-item">
+            <div class="deliv-check">—</div>
+            <div><strong>Прямые контакты ЛПР:</strong> <span>WeChat, WhatsApp, почта и ссылки на карточки фабрик без привязки к нам.</span></div>
+          </div>
+          <div class="deliv-item">
+            <div class="deliv-check">—</div>
+            <div><strong>Подключение логиста:</strong> <span>при необходимости передаём заказ проверенному партнёру для доставки в РФ.</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Process -->
-    <section id="process">
+    <section id="process" class="section-surface">
       <div class="container">
         <div class="section-header">
           <h2>Как строится работа</h2>
-          <p>Прозрачный процесс без скрытых комиссий. Оплачиваете только результат поиска и переговоров.</p>
+          <p>Прозрачный процесс без скрытых наценок на товар. Вы платите только за поиск, проверку и переговоры.</p>
         </div>
         <div class="process-list">
           <div class="process-row">
@@ -674,6 +910,54 @@
             <div class="process-step">04</div>
             <div class="process-title">Отчёт и логистика</div>
             <div class="process-desc">Передаём готовую сравнительную таблицу с прямыми контактами. По запросу подключаем проверенную логистическую компанию для доставки в РФ.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2>Частые вопросы</h2>
+          <p>Коротко о формате оплаты, гарантиях и доставке.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Почему поиск платный (от 5 000 ₽), а не «за процент»?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              Фиксированная плата за подбор позволяет нам работать на вашей стороне и не прятать комиссию в цене товара. Вы получаете реальные заводские прайсы и прямые контакты фабрик — можете покупать сами или через нашего логиста.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Как вы отличаете реальный завод от перекупа на Alibaba?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              Проверяем уставные виды деятельности в бизнес-лицензии (разница между Manufacturing и Trading), запрашиваем живые фото/видео цеха и складских остатков, анализируем широту ассортимента и условия OEM/ODM.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Вы занимаетесь доставкой и оплатой поставщику в Китай?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              Да. Мы работаем в связке с проверенным партнёром-логистом: он помогает с просчётом объёма и веса упаковки, созвонами с фабрикой, трансграничной оплатой и доставкой груза в РФ.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Сколько времени занимает подбор?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              В среднем 3–5 рабочих дней с момента согласования ТЗ и старта работы. Зависит от сложности позиции и скорости ответов со стороны китайских фабрик.
+            </div>
           </div>
         </div>
       </div>
@@ -738,12 +1022,11 @@
   <footer>
     <div class="container footer-inner">
       <div>© 2026 China Sourcing. Независимый B2B-сорсинг в Китае.</div>
-      <div>Telegram: @sourcing_cn · Email: mednessema@gmail.com</div>
+      <div>cnsourcing.ru · Telegram: @sourcing_cn · Email: mednessema@gmail.com</div>
     </div>
   </footer>
 
   <script>
-    // Динамическая сборка ссылок на мессенджеры
     document.getElementById('tg-link').href = 'https://' + 't.me/sourcing_cn';
     document.getElementById('wa-link').href = 'https://' + 'wa.me/79999848942';
 
@@ -752,6 +1035,10 @@
       btn.classList.add('active');
       document.getElementById('table-electronics').style.display = tab === 'electronics' ? 'table' : 'none';
       document.getElementById('table-raw').style.display = tab === 'raw' ? 'table' : 'none';
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle('open');
     }
 
     function copyText(text, btn) {
